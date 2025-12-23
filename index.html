@@ -92,8 +92,10 @@
             border-top: 1px solid rgba(255, 255, 255, 0.3); /* Shine effect on top */
             border-left: 1px solid rgba(255, 255, 255, 0.3); /* Shine effect on left */
             border-radius: 24px;
-            padding: 2.5rem 2rem;
+            padding: 2rem;
             box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         /* Header Styles */
@@ -108,104 +110,50 @@
             text-align: center;
             font-size: 0.85rem;
             opacity: 0.7;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
-        /* Input Section */
-        .input-group {
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 0.8rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-            letter-spacing: 0.5px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .currency-flag {
-            position: absolute;
-            left: 15px;
-            font-size: 1.2rem;
-            z-index: 2;
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 16px 16px 16px 50px;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: white;
-            font-size: 1.1rem;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        input[type="number"]::placeholder {
-            color: rgba(255, 255, 255, 0.3);
-        }
-
-        input[type="number"]:focus {
-            background: rgba(0, 0, 0, 0.4);
-            border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-        }
-
-        /* Remove spin buttons from number input */
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        /* Results Grid */
-        .results-container {
+        /* Currency Grid */
+        .currency-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 15px;
         }
 
-        .result-card {
+        .currency-card {
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: transform 0.2s ease, background 0.2s;
+            transition: all 0.3s ease;
+            position: relative;
         }
 
-        .result-card:hover {
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateY(-2px);
+        .currency-card:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
         }
 
         .currency-info {
             display: flex;
             align-items: center;
             gap: 12px;
+            flex: 1;
         }
 
         .currency-icon {
-            font-size: 1.5rem;
-            background: rgba(255,255,255,0.1);
+            font-size: 1.8rem;
             width: 40px;
             height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
         }
 
         .currency-name {
@@ -216,18 +164,41 @@
         .code {
             font-weight: 700;
             font-size: 1rem;
+            letter-spacing: 0.5px;
         }
 
         .name {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             opacity: 0.6;
+            white-space: nowrap;
         }
 
-        .value {
-            font-size: 1.1rem;
+        /* Seamless Input Styling */
+        .currency-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
             text-align: right;
+            width: 140px;
+            outline: none;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .currency-input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Remove spin buttons */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
         }
 
         /* Footer / Status */
@@ -266,23 +237,25 @@
 
     <!-- Main Glass Card -->
     <div class="glass-container">
-        <h2>IDR Converter</h2>
-        <p class="subtitle">Real-time Exchange Rates</p>
+        <h2>Multi Converter</h2>
+        <p class="subtitle">Ketik di mana saja, semua berubah</p>
 
-        <!-- Input Section -->
-        <div class="input-group">
-            <label for="idrInput">Indonesian Rupiah (IDR)</label>
-            <div class="input-wrapper">
-                <span class="currency-flag">🇮🇩</span>
-                <input type="number" id="idrInput" placeholder="Enter amount..." autofocus>
-            </div>
-        </div>
-
-        <!-- Output Section -->
-        <div class="results-container">
+        <div class="currency-list">
             
-            <!-- PHP Card -->
-            <div class="result-card">
+            <!-- IDR Card (Input) -->
+            <div class="currency-card">
+                <div class="currency-info">
+                    <div class="currency-icon">🇮🇩</div>
+                    <div class="currency-name">
+                        <span class="code">IDR</span>
+                        <span class="name">Indonesian Rupiah</span>
+                    </div>
+                </div>
+                <input type="number" class="currency-input" id="IDR" placeholder="0" inputmode="decimal">
+            </div>
+
+            <!-- PHP Card (Input) -->
+            <div class="currency-card">
                 <div class="currency-info">
                     <div class="currency-icon">🇵🇭</div>
                     <div class="currency-name">
@@ -290,11 +263,11 @@
                         <span class="name">Philippine Peso</span>
                     </div>
                 </div>
-                <div class="value" id="phpResult">0.00</div>
+                <input type="number" class="currency-input" id="PHP" placeholder="0" inputmode="decimal">
             </div>
 
-            <!-- MYR Card -->
-            <div class="result-card">
+            <!-- MYR Card (Input) -->
+            <div class="currency-card">
                 <div class="currency-info">
                     <div class="currency-icon">🇲🇾</div>
                     <div class="currency-name">
@@ -302,11 +275,11 @@
                         <span class="name">Malaysian Ringgit</span>
                     </div>
                 </div>
-                <div class="value" id="myrResult">0.00</div>
+                <input type="number" class="currency-input" id="MYR" placeholder="0" inputmode="decimal">
             </div>
 
-            <!-- SGD Card -->
-            <div class="result-card">
+            <!-- SGD Card (Input) -->
+            <div class="currency-card">
                 <div class="currency-info">
                     <div class="currency-icon">🇸🇬</div>
                     <div class="currency-name">
@@ -314,7 +287,7 @@
                         <span class="name">Singapore Dollar</span>
                     </div>
                 </div>
-                <div class="value" id="sgdResult">0.00</div>
+                <input type="number" class="currency-input" id="SGD" placeholder="0" inputmode="decimal">
             </div>
 
         </div>
@@ -322,79 +295,98 @@
         <!-- Connection Status -->
         <div class="status-bar">
             <span class="dot" id="statusDot"></span>
-            <span id="statusText">Connecting to exchange server...</span>
+            <span id="statusText">Menghubungkan ke server kurs...</span>
         </div>
     </div>
 
     <script>
-        // DOM Elements
-        const idrInput = document.getElementById('idrInput');
-        const phpEl = document.getElementById('phpResult');
-        const myrEl = document.getElementById('myrResult');
-        const sgdEl = document.getElementById('sgdResult');
+        // Data Kurs Global (Base: IDR)
+        // Kita simpan default dulu biar kalau offline gak kosong melompong
+        let rates = {
+            IDR: 1,
+            PHP: 0.0037, // Estimasi fallback
+            MYR: 0.00030,
+            SGD: 0.000086
+        };
+
+        const inputs = document.querySelectorAll('.currency-input');
         const statusText = document.getElementById('statusText');
         const statusDot = document.getElementById('statusDot');
 
-        let exchangeRates = {};
-
-        // Fetch Data from API
+        // 1. Ambil Data Kurs dari API
         async function fetchRates() {
             try {
+                // API ini memberikan kurs 1 IDR ke mata uang lain
                 const response = await fetch('https://api.exchangerate-api.com/v4/latest/IDR');
                 
-                if (!response.ok) throw new Error("Network response was not ok");
+                if (!response.ok) throw new Error("Gagal mengambil data");
                 
                 const data = await response.json();
-                exchangeRates = data.rates;
                 
-                // Update Status UI
-                statusText.innerText = "Rates updated: " + new Date(data.date).toLocaleDateString();
-                statusDot.classList.add('active'); // Green light
+                // Update rates global
+                rates = {
+                    IDR: 1,
+                    PHP: data.rates.PHP,
+                    MYR: data.rates.MYR,
+                    SGD: data.rates.SGD
+                };
                 
-                // Trigger calculation in case user already typed something
-                calculate();
+                statusText.innerText = "Kurs Updated: " + new Date(data.date).toLocaleDateString();
+                statusDot.classList.add('active'); // Hijau
+                statusDot.classList.remove('error');
 
             } catch (error) {
-                console.error("Fetch error:", error);
-                statusText.innerText = "Failed to load rates. Check internet.";
-                statusDot.classList.add('error'); // Red light
+                console.error("Error:", error);
+                statusText.innerText = "Mode Offline (Estimasi Kurs)";
+                statusDot.classList.add('error'); // Merah
             }
         }
 
-        // Format Currency Helper
-        function formatCurrency(amount, currencyCode) {
-            // Use Intl.NumberFormat for nice comma separation
-            return new Intl.NumberFormat('en-US', {
-                style: 'decimal',
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(amount);
-        }
-
-        // Calculation Logic
-        function calculate() {
-            const idrAmount = parseFloat(idrInput.value);
-
-            // If input is empty or invalid, set to 0.00
-            if (isNaN(idrAmount) || idrAmount === 0) {
-                phpEl.innerText = "0.00";
-                myrEl.innerText = "0.00";
-                sgdEl.innerText = "0.00";
+        // 2. Fungsi Hitung Multi-Arah
+        function calculate(sourceCurrency, value) {
+            if (value === '' || isNaN(value)) {
+                // Kosongkan semua jika input dihapus
+                inputs.forEach(input => input.value = '');
                 return;
             }
 
-            // Only calculate if we have rates
-            if (exchangeRates.PHP) {
-                phpEl.innerText = formatCurrency(idrAmount * exchangeRates.PHP);
-                myrEl.innerText = formatCurrency(idrAmount * exchangeRates.MYR);
-                sgdEl.innerText = formatCurrency(idrAmount * exchangeRates.SGD);
-            }
+            const amount = parseFloat(value);
+
+            // Logika: Konversi input ke IDR dulu (Base), lalu dari IDR ke mata uang lain
+            // Rumus: AmountInIDR = InputValue / RateOfInputCurrency
+            const amountInIDR = amount / rates[sourceCurrency];
+
+            inputs.forEach(input => {
+                const targetCurrency = input.id;
+                
+                // Jangan update field yang sedang diketik user (biar gak nge-glitch kursornya)
+                if (targetCurrency !== sourceCurrency) {
+                    // Rumus: TargetValue = AmountInIDR * RateOfTargetCurrency
+                    const result = amountInIDR * rates[targetCurrency];
+                    
+                    // Format angka biar rapi (maksimal 2 desimal, kecuali kalau nilainya kecil banget)
+                    // Kita gunakan pembulatan sederhana agar pas masuk ke input value
+                    let formattedResult = result;
+                    
+                    if (targetCurrency === 'IDR') {
+                        formattedResult = Math.round(result); // IDR biasanya bulat
+                    } else {
+                        formattedResult = parseFloat(result.toFixed(2));
+                    }
+                    
+                    input.value = formattedResult;
+                }
+            });
         }
 
-        // Event Listener (Run calculate every time input changes)
-        idrInput.addEventListener('input', calculate);
+        // 3. Pasang Event Listener di SEMUA input
+        inputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                calculate(e.target.id, e.target.value);
+            });
+        });
 
-        // Initial Fetch
+        // Jalankan fetch saat awal buka
         fetchRates();
 
     </script>
