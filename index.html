@@ -94,8 +94,19 @@
             border-radius: 24px;
             padding: 2rem;
             box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            
+            /* Responsive Height & Scrolling logic */
             max-height: 90vh;
             overflow-y: auto;
+            
+            /* HIDE SCROLLBAR (CSS Magic) */
+            scrollbar-width: none;  /* Firefox */
+            -ms-overflow-style: none;  /* IE and Edge */
+        }
+
+        /* HIDE SCROLLBAR for Chrome, Safari, Opera */
+        .glass-container::-webkit-scrollbar {
+            display: none;
         }
 
         /* Header Styles */
@@ -154,11 +165,13 @@
             align-items: center;
             justify-content: center;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            flex-shrink: 0; /* Prevent icon shrinking on mobile */
         }
 
         .currency-name {
             display: flex;
             flex-direction: column;
+            overflow: hidden; /* Handle long names */
         }
 
         .code {
@@ -171,6 +184,9 @@
             font-size: 0.7rem;
             opacity: 0.6;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* ... if text is too long */
+            max-width: 120px; /* Limit width for long names */
         }
 
         /* Seamless Input Styling */
@@ -181,10 +197,11 @@
             font-size: 1.3rem;
             font-weight: 600;
             text-align: right;
-            width: 140px;
+            width: 140px; /* Default width */
             outline: none;
             padding: 5px;
             border-radius: 4px;
+            min-width: 80px; /* Prevent it from getting too small */
         }
 
         .currency-input::placeholder {
@@ -223,6 +240,35 @@
 
         .dot.active { background: #00ff88; box-shadow: 0 0 8px #00ff88;}
         .dot.error { background: #ff4444; }
+
+        /* --- MOBILE RESPONSIVE TWEAKS --- */
+        @media (max-width: 480px) {
+            .glass-container {
+                width: 95%; /* Wider on mobile */
+                padding: 1.5rem 1rem; /* Less padding */
+                max-height: 85vh; /* Ensure keyboard doesn't cover too much */
+            }
+
+            h2 { font-size: 1.5rem; }
+            
+            .currency-card {
+                padding: 12px 15px; /* Compact cards */
+            }
+
+            .currency-icon {
+                font-size: 1.5rem;
+                width: 32px;
+                height: 32px;
+            }
+
+            .code { font-size: 0.9rem; }
+            .name { font-size: 0.65rem; max-width: 90px; }
+            
+            .currency-input {
+                font-size: 1.1rem;
+                width: 100px;
+            }
+        }
 
     </style>
 </head>
